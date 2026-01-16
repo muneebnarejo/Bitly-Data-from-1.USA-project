@@ -44,7 +44,7 @@ from collections import Counter
 counts= Counter(time_zones)
 counts.most_common(10)
 tz_counts = frame["tz"].value_counts()
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture.JPG)
+![image](./images/Capture.JPG)
 ```
 
 #### Once the database has been converted to dataframe, knowing the number of times data from different time zones is even easier.
@@ -73,7 +73,7 @@ sns.barplot(y=subset.index, x=subset.to_numpy())
 
 ### Top time zones in the 1.usa.gov sample data
 
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture2.JPG)
+![image](./images/Capture2.JPG)
 
 ## What are the top 5 browsers more used?
 
@@ -85,7 +85,7 @@ sns.barplot(y=subset.index, x=subset.to_numpy())
 results= pd.Series([x.split()[0] for x in frame["a"].dropna()])
 results.head(5)
 ```
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture4.JPG)
+![image](./images/Capture4.JPG)
 ```python
 results.value_counts().head(8)
 ```
@@ -98,7 +98,7 @@ import seaborn as sns
 subset2 = results.value_counts().head()
 sns.barplot(y=subset2.index, x=subset2.to_numpy())
 ```
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture5.JPG)
+![image](./images/Capture5.JPG)
 
 ## Top time zones by Windows and non-Windows users?
 
@@ -110,20 +110,20 @@ sns.barplot(y=subset2.index, x=subset2.to_numpy())
 cframe= frame[frame["a"].notna()].copy()
 cframe
 ```
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture3.JPG)
+![image](./images/Capture3.JPG)
 
 ```python
 cframe["os"]= np.where(cframe["a"].str.contains("Windows"), "Windows", "Not Windows")
 cframe["os"].head(5)
 ```
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture6.JPG)
+![image](./images/Capture6.JPG)
 
 ```python
 by_tz_os = cframe.groupby(["tz" , "os"])
 agg_counts= by_tz_os.size().unstack().fillna(0)
 agg_counts.head(20)
 ```
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture7.JPG)
+![image](./images/Capture7.JPG)
 
 #### Once we knew the number of users who use windows by time zone, we decided to plot the ten time zones with the highest user traffic sorted by those who use windows and those who do not.
 #### To do this, we first create an index to regroup the agg_cpunts table. This 'index' will take into account the total number of users using the sum of both windows and non-windows, by time zone, . sum("columns"), will reorder them according to their index using argsort().
@@ -133,7 +133,7 @@ indexer= agg_counts.sum("columns").argsort()
 count_subset = agg_counts.take(indexer[-10:])
 count_subset
 ```
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture8.JPG)
+![image](./images/Capture8.JPG)
 
 ```python
 count_subset = count_subset.stack()
@@ -141,7 +141,7 @@ count_subset.name = "total"
 count_subset = count_subset.reset_index()
 count_subset.head(10)
 ```
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture9.JPG)
+![image](./images/Capture9.JPG)
 
 ### Visualizing the data
 
@@ -150,7 +150,7 @@ count_subset.head(10)
 ```python
 sns.barplot(x="total",y="tz",hue="os", data= count_subset)
 ```
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture10.JPG)
+![image](./images/Capture10.JPG)
 
 ### Transforming the data
 
@@ -163,7 +163,7 @@ def norm_total(group):
 results= count_subset.groupby("tz").apply(norm_total)
 results
 ```
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture11.JPG)
+![image](./images/Capture11.JPG)
 
 ```python
 g= count_subset.groupby("tz")
@@ -177,7 +177,7 @@ sns.barplot(x="normed_total", y="tz", hue="os", data=results)
 
 #### Top time zones by Windows and non-Windows users normalized 
 
-![image](https://github.com/EduardoJMR/Bitly-Data-from-1.USA-project/blob/master/images/Capture12.JPG)
+![image](./images/Capture12.JPG)
 
 
 
